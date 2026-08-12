@@ -176,7 +176,9 @@ def _seed_image(filename: str, title: str = "") -> str:
     if MediaService is None:
         return ""
     path = os.path.join(os.path.dirname(__file__), "seed_media", filename)
-    item = MediaService().import_from_file(path, title=title, source_key="seed://tools/" + filename)
+    item = MediaService().import_from_file(
+        path, title=title, source_key="seed://tools/" + filename
+    )
     return item.url
 
 
