@@ -2,6 +2,26 @@
 
 {% block title %}{{ tool.name }} — {{ SPLENT_APP }}{% endblock %}
 
+{% block head %}
+<style>
+    /* Larger than the list card's media box, but equally bounded. */
+    .tools-detail__media {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+    .tools-detail__media img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: var(--brand-radius);
+    }
+</style>
+{% endblock %}
+
 {% block hero %}
     {{ render_block('hero', eyebrow=tool.status, title=tool.name, subtitle=tool.summary) }}
 {% endblock %}
@@ -9,7 +29,9 @@
 {% block content %}
 <article class="container section">
     {% if tool.logo %}
-    <img src="{{ tool.logo }}" alt="" style="max-width:100%;border-radius:var(--brand-radius);margin:1rem 0">
+    <div class="tools-detail__media">
+        <img src="{{ tool.logo }}" alt="">
+    </div>
     {% endif %}
     <div class="prose">{{ tool.description | safe }}</div>
     {% if tool.github or tool.website %}

@@ -2,6 +2,27 @@
 
 {% block title %}Tools — {{ SPLENT_APP }}{% endblock %}
 
+{% block head %}
+<style>
+    /* Uniform media box so badges and titles align across cards in a row,
+       regardless of each logo's intrinsic size. */
+    .tools-card__media {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: .75rem;
+        margin-bottom: .75rem;
+    }
+    .tools-card__media img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: var(--brand-radius);
+    }
+</style>
+{% endblock %}
+
 {% block hero %}
     {{ render_block('hero', eyebrow=_('Research'), title=_('Tools'),
                     subtitle=_('Tools and frameworks built and maintained by the lab.')) }}
@@ -14,7 +35,9 @@
     <div class="card-grid">
         {% for t in tools %}
         <a class="card" href="{{ url_for('tools.detail', slug=t.slug) }}">
-            {% if t.logo %}<img class="card__img" src="{{ t.logo }}" alt="">{% endif %}
+            <div class="tools-card__media">
+                {% if t.logo %}<img src="{{ t.logo }}" alt="">{% endif %}
+            </div>
             <span class="badge">{{ t.status }}</span>
             <h3 class="card__title">{{ t.name }}</h3>
             {% if t.summary %}<p class="card__text">{{ t.summary }}</p>{% endif %}
