@@ -9,6 +9,10 @@ try:
 except ImportError:
     MediaService = None
 
+# A catalogue of open-source variability tools to start from, so a new site
+# shows the list, its groups and a detail page. A product with a catalogue
+# of its own seeds it from src/<product>/seeders.py, with a seeder that
+# declares replaces = ("splent_io.splent_feature_tools",).
 TOOLS = [
     {
         "name": "FLAMAPY",
@@ -53,17 +57,6 @@ TOOLS = [
         "website": "https://universal-variability-language.github.io/",
         "github": "https://github.com/universal-variability-language",
         "logo_file": "uvl.png",
-        "status": "active",
-    },
-    {
-        "name": "UVLHUB",
-        "summary": "Web platform for managing, publishing and exploring UVL models "
-        "based on Open Science principles. A centralized repository where "
-        "researchers and developers can upload, version, search and analyze "
-        "variability models, supporting reuse, reproducibility and research.",
-        "website": "https://www.uvlhub.io/",
-        "github": "https://github.com/diverso-lab/uvlhub",
-        "logo_file": "uvlhub.png",
         "status": "active",
     },
     {
