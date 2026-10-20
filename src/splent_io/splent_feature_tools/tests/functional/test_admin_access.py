@@ -5,13 +5,18 @@ add, change, regroup and delete the tools, and the sidebar offered the link
 to everyone. The public detail page also served a draft to anyone who knew
 or guessed its slug. The published list and detail pages stay public, and
 the panel's accounts still preview a draft there, told that it is one.
+Another feature can decide for these screens with an access policy, and the
+sidebar link and the preview of a draft follow it.
 """
 
 import re
 
 import pytest
+from flask_login import login_user
 
 from splent_framework.db import db
+from splent_framework.decorators.decorators import register_access_policy
+from splent_io.splent_feature_auth.models import User
 from splent_io.splent_feature_auth.repositories import UserRepository
 from splent_io.splent_feature_tools import tools_bp
 from splent_io.splent_feature_tools.models import Tool
@@ -76,11 +81,31 @@ def _account(test_client, email, role):
         return user.id
 
 
-def _sign_in(test_client, role):
-    user_id = _account(test_client, f"{role}-tools@example.com", role)
+def _sign_in_as(test_client, user_id):
     with test_client.session_transaction() as session:
         session["_user_id"] = str(user_id)
         session["_fresh"] = True
+
+
+def _sign_in(test_client, role):
+    _sign_in_as(test_client, _account(test_client, f"{role}-tools@example.com", role))
+
+
+def _sidebar_link(test_client, user_id):
+    from splent_io.splent_feature_tools.hooks import tools_admin_link
+
+    with test_client.application.test_request_context():
+        login_user(db.session.get(User, user_id))
+        return tools_admin_link()
+
+
+@pytest.fixture(autouse=True)
+def _own_gate(no_access_policies):
+    """Each test checks this feature's own gate, with no access policy.
+
+    The policies other features registered at startup come back when the
+    test ends, and a test that registers one does it inside this fixture.
+    """
 
 
 def _content(test_client):
@@ -226,15 +251,8 @@ def test_the_panel_roles_preview_a_draft_with_a_notice(test_client, role):
 
 
 def _sidebar_link_for(test_client, role):
-    from flask_login import login_user
-
-    from splent_io.splent_feature_auth.models import User
-    from splent_io.splent_feature_tools.hooks import tools_admin_link
-
     user_id = _account(test_client, f"sidebar-{role}-tools@example.com", role)
-    with test_client.application.test_request_context():
-        login_user(db.session.get(User, user_id))
-        return tools_admin_link()
+    return _sidebar_link(test_client, user_id)
 
 
 def test_the_sidebar_link_is_hidden_from_a_plain_account(test_client):
@@ -244,3 +262,36 @@ def test_the_sidebar_link_is_hidden_from_a_plain_account(test_client):
 @pytest.mark.parametrize("role", ALLOWED_ROLES)
 def test_the_sidebar_link_is_shown_to_the_panel_roles(test_client, role):
     assert "/admin/tools" in _sidebar_link_for(test_client, role)
+
+
+def test_an_access_policy_decides_for_the_screens_the_link_and_the_preview(
+    test_client, no_access_policies
+):
+    _content(test_client)
+    notice = _draft_notice(test_client)
+    editor_id = _account(test_client, "editor-tools@example.com", "user")
+    staff_id = _account(test_client, "staff-kept-out-tools@example.com", "staff")
+
+    def tool_maintainers(user, endpoint, view_args):
+        if user.id == editor_id:
+            return True
+        if user.id == staff_id:
+            return False
+        return None
+
+    register_access_policy("tools.admin", tool_maintainers)
+
+    # A plain account the policy lets in opens the screen, sees the link and
+    # previews a draft.
+    assert "/admin/tools" in _sidebar_link(test_client, editor_id)
+    _sign_in_as(test_client, editor_id)
+    assert test_client.get("/admin/tools").status_code == 200
+    preview = test_client.get("/tools/unreleased")
+    assert preview.status_code == 200
+    assert notice in preview.get_data(as_text=True)
+
+    # A staff account the policy refuses gets 403, no link and no preview.
+    assert _sidebar_link(test_client, staff_id) == ""
+    _sign_in_as(test_client, staff_id)
+    assert test_client.get("/admin/tools").status_code == 403
+    assert test_client.get("/tools/unreleased").status_code == 404
