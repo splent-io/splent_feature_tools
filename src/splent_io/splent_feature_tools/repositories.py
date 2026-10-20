@@ -20,6 +20,9 @@ class ToolsRepository(BaseRepository):
     def get_by_slug(self, slug: str) -> Tool | None:
         return Tool.query.filter_by(slug=slug).first()
 
+    def get_published_by_slug(self, slug: str) -> Tool | None:
+        return Tool.query.filter_by(slug=slug, published=True).first()
+
     def grouped_by_status(self) -> "OrderedDict[str, list[Tool]]":
         groups: "OrderedDict[str, list[Tool]]" = OrderedDict()
         for tool in self.list_published():

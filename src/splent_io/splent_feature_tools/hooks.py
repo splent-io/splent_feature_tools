@@ -1,10 +1,14 @@
 from flask import request, url_for
 
+from splent_framework.decorators.decorators import has_role
 from splent_framework.hooks.template_hooks import register_template_hook
+from splent_io.splent_feature_tools.routes import PANEL_ROLES
 
 
 def tools_admin_link():
     """Sidebar entry for the Tools management screen (the WP-plugin pattern)."""
+    if not has_role(*PANEL_ROLES):
+        return ""
     active = (
         "active"
         if request.endpoint and request.endpoint.startswith("tools.admin")

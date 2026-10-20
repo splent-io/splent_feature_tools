@@ -8,12 +8,15 @@ from flask import (
     request,
     url_for,
 )
-from flask_login import login_required
 
 from splent_io.splent_feature_tools import tools_bp
 from splent_io.splent_feature_tools.models import Tool
+from splent_framework.decorators.decorators import role_required
 from splent_framework.db import db
 from splent_framework.services.service_locator import service_proxy
+
+# Only the panel's accounts manage this content, staff included (as in media).
+PANEL_ROLES = ("admin", "staff")
 
 tools_service = service_proxy("ToolsService")
 
@@ -29,7 +32,8 @@ def index():
 
 @tools_bp.route("/tools/<slug>", methods=["GET"])
 def detail(slug):
-    tool = tools_service.get_by_slug(slug)
+    # A draft stays in the panel until it is published, as on the list.
+    tool = tools_service.get_published_by_slug(slug)
     if tool is None:
         abort(404)
     return render_template("tools/detail.html", tool=tool)
@@ -95,7 +99,7 @@ def _form_to_data(form):
 
 
 @tools_bp.route("/admin/tools", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_index():
     return render_template(
         "tools/admin/list.html",
@@ -105,7 +109,7 @@ def admin_index():
 
 
 @tools_bp.route("/admin/tools/new", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_new():
     if request.method == "POST":
         data = _form_to_data(request.form)
@@ -123,7 +127,7 @@ def admin_new():
 
 
 @tools_bp.route("/admin/tools/<int:tool_id>/edit", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_edit(tool_id):
     tool = Tool.query.get_or_404(tool_id)
     if request.method == "POST":
@@ -144,7 +148,7 @@ def admin_edit(tool_id):
 
 
 @tools_bp.route("/admin/tools/<int:tool_id>/move", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_move(tool_id):
     tool = Tool.query.get_or_404(tool_id)
     new_group = (request.form.get("group") or "").strip()
@@ -156,7 +160,7 @@ def admin_move(tool_id):
 
 
 @tools_bp.route("/admin/tools/<int:tool_id>/delete", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_delete(tool_id):
     tool = Tool.query.get_or_404(tool_id)
     name = tool.name
