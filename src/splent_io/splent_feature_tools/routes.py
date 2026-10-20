@@ -8,10 +8,11 @@ from flask import (
     request,
     url_for,
 )
+from flask_babel import gettext as _
 
 from splent_io.splent_feature_tools import tools_bp
 from splent_io.splent_feature_tools.models import Tool
-from splent_framework.decorators.decorators import role_required
+from splent_framework.decorators.decorators import has_role, role_required
 from splent_framework.db import db
 from splent_framework.services.service_locator import service_proxy
 
@@ -32,10 +33,15 @@ def index():
 
 @tools_bp.route("/tools/<slug>", methods=["GET"])
 def detail(slug):
-    # A draft stays in the panel until it is published, as on the list.
-    tool = tools_service.get_published_by_slug(slug)
-    if tool is None:
+    tool = tools_service.get_by_slug(slug)
+    # A draft stays off the public site, as on the list. The panel's accounts
+    # still open it here to check it before publishing, told that it is one.
+    # The notice is flashed for the shell to show, so it stays when a
+    # refinement overrides the detail template.
+    if tool is None or not (tool.published or has_role(*PANEL_ROLES)):
         abort(404)
+    if not tool.published:
+        flash(_("This tool is a draft and is not visible to the public."), "warning")
     return render_template("tools/detail.html", tool=tool)
 
 

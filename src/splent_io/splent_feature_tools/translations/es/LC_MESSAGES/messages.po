@@ -46,3 +46,6 @@ msgstr "Herramientas y frameworks desarrollados y mantenidos por el laboratorio.
 msgid "No tools yet."
 msgstr "Todavía no hay herramientas."
 
+#: src/splent_io/splent_feature_tools/routes.py:44
+msgid "This tool is a draft and is not visible to the public."
+msgstr "Esta herramienta es un borrador y no es visible para el público."
