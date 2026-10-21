@@ -38,10 +38,14 @@ def detail(slug):
     # open the panel's tool screens still open it here to check it before
     # publishing, told that it is one. Asking with the admin endpoint makes
     # the preview follow an access policy another feature registers for
-    # those screens. The notice is flashed for the shell to show, so it stays
+    # those screens, and the slug in view_args lets that policy decide for
+    # each tool. The notice is flashed for the shell to show, so it stays
     # when a refinement overrides the detail template.
     if tool is None or not (
-        tool.published or has_role(*PANEL_ROLES, endpoint="tools.admin_index")
+        tool.published
+        or has_role(
+            *PANEL_ROLES, endpoint="tools.admin_index", view_args={"slug": slug}
+        )
     ):
         abort(404)
     if not tool.published:
