@@ -49,3 +49,15 @@ msgstr "Todavía no hay herramientas."
 #: src/splent_io/splent_feature_tools/routes.py:52
 msgid "This tool is a draft and is not visible to the public."
 msgstr "Esta herramienta es un borrador y no es visible para el público."
+
+#: src/splent_io/splent_feature_tools/routes.py:129
+msgid "The logo URL must start with http:// or https://, or be a path on this site."
+msgstr "La URL del logo tiene que empezar por http:// o https://, o ser una ruta de este sitio."
+
+#: src/splent_io/splent_feature_tools/routes.py:134
+msgid "The GitHub URL must start with http:// or https://."
+msgstr "La URL de GitHub tiene que empezar por http:// o https://."
+
+#: src/splent_io/splent_feature_tools/routes.py:136
+msgid "The website URL must start with http:// or https://."
+msgstr "La URL del sitio web tiene que empezar por http:// o https://."

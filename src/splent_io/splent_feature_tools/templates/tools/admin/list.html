@@ -30,7 +30,7 @@
                 <tr>
                     <td style="width:52px">
                         {% if t.logo %}
-                        <img src="{{ t.logo }}" alt="" style="width:38px;height:38px;border-radius:8px;object-fit:cover">
+                        <img src="{{ t.logo | safe_url }}" alt="" style="width:38px;height:38px;border-radius:8px;object-fit:cover">
                         {% else %}
                         <span class="d-inline-flex align-items-center justify-content-center bg-light text-muted" style="width:38px;height:38px;border-radius:8px">{{ t.name[:1] | upper }}</span>
                         {% endif %}

@@ -1,4 +1,5 @@
 import re
+from types import SimpleNamespace
 
 from flask import (
     abort,
@@ -14,6 +15,7 @@ from splent_io.splent_feature_tools import tools_bp
 from splent_io.splent_feature_tools.models import Tool
 from splent_framework.decorators.decorators import has_role, role_required
 from splent_framework.db import db
+from splent_framework.rich_text import is_safe_url
 from splent_framework.services.service_locator import service_proxy
 
 # Only the panel's accounts manage this content, staff included (as in media).
@@ -112,6 +114,44 @@ def _form_to_data(form):
     }
 
 
+def _address_errors(data):
+    """Why the addresses in ``data`` cannot be stored, as messages for the form.
+
+    The logo goes into a src and the GitHub and website addresses into an
+    href of the public pages, so an address the framework's is_safe_url
+    refuses, javascript: or data: among them, is never stored. The pages
+    draw them through safe_url as well, for what was stored before.
+    """
+    errors = []
+    if not is_safe_url(data["logo"]):
+        errors.append(
+            _(
+                "The logo URL must start with http:// or https://, "
+                "or be a path on this site."
+            )
+        )
+    if not is_safe_url(data["github"]):
+        errors.append(_("The GitHub URL must start with http:// or https://."))
+    if not is_safe_url(data["website"]):
+        errors.append(_("The website URL must start with http:// or https://."))
+    return errors
+
+
+def _form_again(tool, data, errors):
+    """The tool form once more, with the errors and what was typed.
+
+    Nothing is stored, so fixing the address is all that is left to do.
+    """
+    for error in errors:
+        flash(error, "danger")
+    return render_template(
+        "tools/admin/form.html",
+        tool=tool,
+        submitted=SimpleNamespace(**data),
+        known_groups=_known_groups(),
+    )
+
+
 @tools_bp.route("/admin/tools", methods=["GET"])
 @role_required(*PANEL_ROLES)
 def admin_index():
@@ -130,6 +170,9 @@ def admin_new():
         if not data["name"]:
             flash("Name is required.", "danger")
             return redirect(url_for("tools.admin_new"))
+        errors = _address_errors(data)
+        if errors:
+            return _form_again(None, data, errors)
         data["slug"] = _unique_slug(data["name"])
         db.session.add(Tool(**data))
         db.session.commit()
@@ -149,6 +192,9 @@ def admin_edit(tool_id):
         if not data["name"]:
             flash("Name is required.", "danger")
             return redirect(url_for("tools.admin_edit", tool_id=tool_id))
+        errors = _address_errors(data)
+        if errors:
+            return _form_again(tool, data, errors)
         if data["name"] != tool.name:
             data["slug"] = _unique_slug(data["name"], exclude_id=tool.id)
         for key, value in data.items():

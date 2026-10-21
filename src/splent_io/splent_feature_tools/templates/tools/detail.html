@@ -30,14 +30,14 @@
 <article class="container section">
     {% if tool.logo %}
     <div class="tools-detail__media">
-        <img src="{{ tool.logo }}" alt="">
+        <img src="{{ tool.logo | safe_url }}" alt="">
     </div>
     {% endif %}
     <div class="prose">{{ tool.description | rich_text }}</div>
     {% if tool.github or tool.website %}
     <p style="margin-top:1.5rem">
-        {% if tool.github %}<a class="btn btn-primary" href="{{ tool.github }}">{{ _('GitHub') }}</a>{% endif %}
-        {% if tool.website %}<a class="btn btn-secondary" href="{{ tool.website }}">{{ _('Website') }}</a>{% endif %}
+        {% if tool.github %}<a class="btn btn-primary" href="{{ tool.github | safe_url }}">{{ _('GitHub') }}</a>{% endif %}
+        {% if tool.website %}<a class="btn btn-secondary" href="{{ tool.website | safe_url }}">{{ _('Website') }}</a>{% endif %}
     </p>
     {% endif %}
     <p style="margin-top:2rem"><a href="{{ url_for('tools.index') }}">← {{ _('Back to tools') }}</a></p>

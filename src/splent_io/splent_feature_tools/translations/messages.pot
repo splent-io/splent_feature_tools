@@ -48,3 +48,15 @@ msgstr ""
 #: src/splent_io/splent_feature_tools/routes.py:52
 msgid "This tool is a draft and is not visible to the public."
 msgstr ""
+
+#: src/splent_io/splent_feature_tools/routes.py:129
+msgid "The logo URL must start with http:// or https://, or be a path on this site."
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/routes.py:134
+msgid "The GitHub URL must start with http:// or https://."
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/routes.py:136
+msgid "The website URL must start with http:// or https://."
+msgstr ""

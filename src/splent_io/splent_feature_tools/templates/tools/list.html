@@ -36,7 +36,7 @@
         {% for t in tools %}
         <a class="card" href="{{ url_for('tools.detail', slug=t.slug) }}">
             <div class="tools-card__media">
-                {% if t.logo %}<img src="{{ t.logo }}" alt="">{% endif %}
+                {% if t.logo %}<img src="{{ t.logo | safe_url }}" alt="">{% endif %}
             </div>
             <span class="badge">{{ t.status }}</span>
             <h3 class="card__title">{{ t.name }}</h3>

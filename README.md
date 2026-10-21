@@ -22,6 +22,19 @@ links.
 The panel manages the tools at `/admin/tools`, where they are added,
 edited, moved to another group and deleted.
 
+## Addresses
+
+A tool's logo goes into a `src` and its GitHub and website addresses into
+an `href`, so the form checks them with the framework's `is_safe_url`
+before storing them. An `http://`, `https://` or `mailto:` address and a
+path on the site such as `/static/uploads/logo.png` are stored. Any other
+scheme, `javascript:` and `data:` among them, is refused with a message,
+nothing is saved, and the form comes back with what was typed.
+
+The pages draw every stored address through the `safe_url` filter, so one
+a seeder or an import wrote without the check renders as an empty `href`
+or `src` instead of running.
+
 ## Access
 
 The screens under `/admin/tools` open for the accounts whose role is `admin`
