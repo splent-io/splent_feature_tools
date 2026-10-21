@@ -26,10 +26,12 @@ or `staff`, the same pair the admin dashboard lets in. Any other signed-in
 account gets 403 and does not see the Tools link in the sidebar, and an
 anonymous visitor is sent to log in.
 
-The published list and detail pages stay open to everyone. The page of a
-draft at `/tools/<slug>` opens only to the accounts the admin screens let
-in, so they can check it before publishing, with a notice that the public
-cannot see it. Everyone else gets 404, as for a tool that does not exist.
+The published list and detail pages stay open to everyone, signed in or
+not. The page of a draft at `/tools/<slug>` opens only to the accounts the
+admin screens let in, so they can check it before publishing, with a notice
+that the public cannot see it. Everyone else gets 404, as for a tool that
+does not exist. The notice is a flashed message that the page layout shows,
+so it stays when a refinement overrides the detail template.
 
 There is no setting for these roles, and a refinement cannot replace the
 views that check them, because it may add routes to this feature but never
