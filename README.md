@@ -14,7 +14,10 @@ A catalogue of tools. `/tools` lists the published tools grouped by status
 (active, prototype, other), and `/tools/<slug>` shows one of them with its
 description, logo and links. A tool that is not published stays out of the
 list, and its page answers 404 to everyone but the panel's accounts, who
-see it with a notice that it is a draft.
+see it with a notice that it is a draft. The description is stored HTML,
+and the page draws it through the framework's `rich_text` filter, which
+keeps the formatting and drops scripts, event handlers and `javascript:`
+links.
 
 The panel manages the tools at `/admin/tools`, where they are added,
 edited, moved to another group and deleted.

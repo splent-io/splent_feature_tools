@@ -33,7 +33,7 @@
         <img src="{{ tool.logo }}" alt="">
     </div>
     {% endif %}
-    <div class="prose">{{ tool.description | safe }}</div>
+    <div class="prose">{{ tool.description | rich_text }}</div>
     {% if tool.github or tool.website %}
     <p style="margin-top:1.5rem">
         {% if tool.github %}<a class="btn btn-primary" href="{{ tool.github }}">{{ _('GitHub') }}</a>{% endif %}
