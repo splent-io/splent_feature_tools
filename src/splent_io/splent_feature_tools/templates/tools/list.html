@@ -3,7 +3,7 @@
 {% block title %}Tools — {{ SPLENT_APP }}{% endblock %}
 
 {% block head %}
-<style>
+<style nonce="{{ csp_nonce() }}">
     /* Uniform media box so badges and titles align across cards in a row,
        regardless of each logo's intrinsic size. */
     .tools-card__media {

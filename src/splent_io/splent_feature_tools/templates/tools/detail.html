@@ -4,7 +4,7 @@
 {% block title %}{{ tool.name }} — {{ SPLENT_APP }}{% endblock %}
 
 {% block head %}
-<style>
+<style nonce="{{ csp_nonce() }}">
     /* Larger than the list card's media box, but equally bounded. */
     .tools-detail__media {
         height: 200px;
