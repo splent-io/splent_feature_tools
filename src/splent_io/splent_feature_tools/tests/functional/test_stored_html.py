@@ -124,5 +124,5 @@ def test_the_delete_confirm_reads_a_quoted_name_as_data(test_client):
     assert response.status_code == 200
     form = _form(response.get_data(as_text=True), f"/admin/tools/{tool_id}/delete")
     # The script is the same whatever the name, and the name is its text.
-    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    assert "onsubmit" not in form  # the framework's data-confirm asks
     assert form["data-confirm"] == f"Remove {NAME}?"

@@ -2,7 +2,6 @@ import re
 from types import SimpleNamespace
 
 from flask import (
-    abort,
     flash,
     redirect,
     render_template,
@@ -13,13 +12,14 @@ from flask_babel import gettext as _
 
 from splent_io.splent_feature_tools import tools_bp
 from splent_io.splent_feature_tools.models import Tool
-from splent_framework.decorators.decorators import has_role, role_required
+from splent_framework.content import public_or_preview, unique_slug
+from splent_framework.decorators.decorators import role_required
 from splent_framework.db import db
 from splent_framework.rich_text import is_safe_url
+from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
+from splent_framework.utils.form_helpers import form_int
 
-# Only the panel's accounts manage this content, staff included (as in media).
-PANEL_ROLES = ("admin", "staff")
 
 tools_service = service_proxy("ToolsService")
 
@@ -43,15 +43,14 @@ def detail(slug):
     # those screens, and the slug in view_args lets that policy decide for
     # each tool. The notice is flashed for the shell to show, so it stays
     # when a refinement overrides the detail template.
-    if tool is None or not (
-        tool.published
-        or has_role(
-            *PANEL_ROLES, endpoint="tools.admin_index", view_args={"slug": slug}
-        )
-    ):
-        abort(404)
-    if not tool.published:
-        flash(_("This tool is a draft and is not visible to the public."), "warning")
+    public_or_preview(
+        tool,
+        tool is not None and tool.published,
+        endpoint="tools.admin_index",
+        view_args={"slug": slug},
+        notice=_("This tool is a draft and is not visible to the public."),
+        roles=PANEL_ROLES,
+    )
     return render_template("tools/detail.html", tool=tool)
 
 
@@ -69,15 +68,7 @@ def _slugify(value):
 
 
 def _unique_slug(name, exclude_id=None):
-    base = _slugify(name)
-    slug, i = base, 2
-    while True:
-        q = Tool.query.filter_by(slug=slug)
-        if exclude_id:
-            q = q.filter(Tool.id != exclude_id)
-        if not q.first():
-            return slug
-        slug, i = f"{base}-{i}", i + 1
+    return unique_slug(Tool, name, exclude_id, fallback="tool")
 
 
 def _ordered_groups():
@@ -109,7 +100,7 @@ def _form_to_data(form):
         "github": (form.get("github") or "").strip(),
         "website": (form.get("website") or "").strip(),
         "status": (form.get("status") or "other").strip() or "other",
-        "order": int(form.get("order") or 0),
+        "order": form_int(form, "order"),
         "published": bool(form.get("published")),
     }
 
@@ -168,7 +159,7 @@ def admin_new():
     if request.method == "POST":
         data = _form_to_data(request.form)
         if not data["name"]:
-            flash("Name is required.", "danger")
+            flash(_("Name is required."), "danger")
             return redirect(url_for("tools.admin_new"))
         errors = _address_errors(data)
         if errors:
@@ -190,7 +181,7 @@ def admin_edit(tool_id):
     if request.method == "POST":
         data = _form_to_data(request.form)
         if not data["name"]:
-            flash("Name is required.", "danger")
+            flash(_("Name is required."), "danger")
             return redirect(url_for("tools.admin_edit", tool_id=tool_id))
         errors = _address_errors(data)
         if errors:
