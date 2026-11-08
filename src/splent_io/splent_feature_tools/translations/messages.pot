@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-28 10:00+0000\n"
+"POT-Creation-Date: 2026-10-31 18:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,46 +17,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_tools/templates/tools/detail.html:17
-msgid "GitHub"
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/detail.html:18
-msgid "Website"
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/detail.html:21
-msgid "Back to tools"
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/list.html:6
-msgid "Research"
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/list.html:6
-msgid "Tools"
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/list.html:7
-msgid "Tools and frameworks built and maintained by the lab."
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/templates/tools/list.html:25
-msgid "No tools yet."
-msgstr ""
-
-#: src/splent_io/splent_feature_tools/routes.py:52
+#: src/splent_io/splent_feature_tools/routes.py:51
 msgid "This tool is a draft and is not visible to the public."
 msgstr ""
 
-#: src/splent_io/splent_feature_tools/routes.py:129
-msgid "The logo URL must start with http:// or https://, or be a path on this site."
+#: src/splent_io/splent_feature_tools/routes.py:120
+msgid ""
+"The logo URL must start with http:// or https://, or be a path on this "
+"site."
 msgstr ""
 
-#: src/splent_io/splent_feature_tools/routes.py:134
+#: src/splent_io/splent_feature_tools/routes.py:125
 msgid "The GitHub URL must start with http:// or https://."
 msgstr ""
 
-#: src/splent_io/splent_feature_tools/routes.py:136
+#: src/splent_io/splent_feature_tools/routes.py:127
 msgid "The website URL must start with http:// or https://."
 msgstr ""
+
+#: src/splent_io/splent_feature_tools/routes.py:162
+#: src/splent_io/splent_feature_tools/routes.py:184
+msgid "Name is required."
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/detail.html:40
+msgid "GitHub"
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/detail.html:41
+msgid "Website"
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/detail.html:44
+msgid "Back to tools"
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/list.html:27
+msgid "Research"
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/list.html:27
+msgid "Tools"
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/list.html:28
+msgid "Tools and frameworks built and maintained by the lab."
+msgstr ""
+
+#: src/splent_io/splent_feature_tools/templates/tools/list.html:48
+msgid "No tools yet."
+msgstr ""
+
