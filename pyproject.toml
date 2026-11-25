@@ -44,7 +44,7 @@ docker     = []
 hello = { usage = "", help = "Example command, replace it with your own." }
 
 [tool.splent.contract.requires]
-features = ["media"]
+features = []
 env_vars = []
 signals  = []
 

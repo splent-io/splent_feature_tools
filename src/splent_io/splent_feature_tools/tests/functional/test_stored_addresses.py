@@ -78,7 +78,7 @@ def _sign_in_as_admin(test_client):
 
 def _tool(test_client, **fields):
     with test_client.application.app_context():
-        tool = Tool(name="Flamapy", slug="flamapy", published=True, **fields)
+        tool = Tool(name="Acme Tool", slug="acme-tool", published=True, **fields)
         db.session.add(tool)
         db.session.commit()
         return tool.id
@@ -132,7 +132,7 @@ def test_editing_a_tool_with_a_javascript_address_changes_nothing(test_client, f
     assert _translated(test_client, REFUSED[field]) in html
     assert 'value="Renamed"' in html
     tool = _get(test_client, tool_id)
-    assert tool.name == "Flamapy"
+    assert tool.name == "Acme Tool"
     assert getattr(tool, field) == "https://keep.example/x"
 
 
@@ -143,19 +143,19 @@ def test_https_addresses_and_a_site_path_are_stored(test_client):
     response = test_client.post(
         f"/admin/tools/{tool_id}/edit",
         data={
-            "name": "Flamapy",
-            "logo": "/static/uploads/flamapy.png",
-            "github": "https://github.com/flamapy",
-            "website": "http://flamapy.example",
+            "name": "Acme Tool",
+            "logo": "/static/uploads/acme.png",
+            "github": "https://github.com/acme",
+            "website": "http://acme.example",
             "published": "on",
         },
     )
 
     assert response.status_code == 302
     tool = _get(test_client, tool_id)
-    assert tool.logo == "/static/uploads/flamapy.png"
-    assert tool.github == "https://github.com/flamapy"
-    assert tool.website == "http://flamapy.example"
+    assert tool.logo == "/static/uploads/acme.png"
+    assert tool.github == "https://github.com/acme"
+    assert tool.website == "http://acme.example"
 
 
 # =====================================================================
@@ -164,7 +164,7 @@ def test_https_addresses_and_a_site_path_are_stored(test_client):
 def test_the_detail_page_draws_stored_javascript_addresses_empty(test_client):
     _tool(test_client, logo=BAD, github=BAD, website=BAD)
 
-    html = test_client.get("/tools/flamapy").get_data(as_text=True)
+    html = test_client.get("/tools/acme-tool").get_data(as_text=True)
 
     assert "javascript:" not in html
     page = _elements(html)
@@ -187,13 +187,13 @@ def test_stored_https_addresses_are_kept(test_client):
     _tool(
         test_client,
         logo="https://cdn.example.org/flamapy.png",
-        github="https://github.com/flamapy",
+        github="https://github.com/acme",
         website="https://flamapy.example",
     )
 
-    page = _elements(test_client.get("/tools/flamapy").get_data(as_text=True))
+    page = _elements(test_client.get("/tools/acme-tool").get_data(as_text=True))
 
-    assert {"https://github.com/flamapy", "https://flamapy.example"} <= {
+    assert {"https://github.com/acme", "https://flamapy.example"} <= {
         a.get("href") for a in page.links
     }
     assert "https://cdn.example.org/flamapy.png" in {

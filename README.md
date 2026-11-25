@@ -72,6 +72,15 @@ a person who should manage nothing but the tools needs a policy instead.
 splent feature:auth set-role someone@example.com staff
 ```
 
+## Seed data
+
+`splent db:seed` fills the catalogue with three made-up sample tools, which
+link nowhere real, so a new site shows the list, its groups and a detail
+page. A product seeds its own catalogue instead from its
+`src/<product>/seeders.py`, with a seeder that declares
+`replaces = ("splent_io.splent_feature_tools",)`; its logos ship with the
+product and go through the media feature when the product has it.
+
 ## Use it in a product
 
 ```bash
