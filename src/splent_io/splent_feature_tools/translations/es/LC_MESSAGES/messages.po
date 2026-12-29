@@ -38,11 +38,6 @@ msgstr "La URL de GitHub tiene que empezar por http:// o https://."
 msgid "The website URL must start with http:// or https://."
 msgstr "La URL del sitio web tiene que empezar por http:// o https://."
 
-#: src/splent_io/splent_feature_tools/routes.py:162
-#: src/splent_io/splent_feature_tools/routes.py:184
-msgid "Name is required."
-msgstr "El nombre es obligatorio."
-
 #: src/splent_io/splent_feature_tools/templates/tools/detail.html:40
 msgid "GitHub"
 msgstr "GitHub"

@@ -106,7 +106,7 @@ def test_a_new_tool_with_a_javascript_address_is_not_created(test_client, field)
         },
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 400
     html = response.get_data(as_text=True)
     assert _translated(test_client, REFUSED[field]) in html
     # The form comes back with what was typed.
@@ -127,7 +127,7 @@ def test_editing_a_tool_with_a_javascript_address_changes_nothing(test_client, f
         data={"name": "Renamed", field: BAD, "published": "on"},
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 400
     html = response.get_data(as_text=True)
     assert _translated(test_client, REFUSED[field]) in html
     assert 'value="Renamed"' in html
@@ -156,6 +156,22 @@ def test_https_addresses_and_a_site_path_are_stored(test_client):
     assert tool.logo == "/static/uploads/acme.png"
     assert tool.github == "https://github.com/acme"
     assert tool.website == "http://acme.example"
+
+
+@pytest.mark.parametrize("screen", ["new", "{id}/edit"])
+def test_a_tool_without_a_name_keeps_what_was_typed(test_client, screen):
+    tool_id = _tool(test_client)
+    _sign_in_as_admin(test_client)
+
+    response = test_client.post(
+        "/admin/tools/" + screen.format(id=tool_id),
+        data={"name": " ", "summary": "Typed at length"},
+    )
+
+    assert response.status_code == 400
+    assert "Typed at length" in response.get_data(as_text=True)
+    with test_client.application.app_context():
+        assert Tool.query.one().summary == ""
 
 
 # =====================================================================
