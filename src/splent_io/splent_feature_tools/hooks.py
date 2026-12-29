@@ -1,4 +1,5 @@
 from flask import request, url_for
+from flask_babel import gettext as _
 
 from splent_framework.decorators.decorators import has_role
 from splent_framework.hooks.template_hooks import register_template_hook
@@ -22,7 +23,7 @@ def tools_admin_link():
         f'<li class="sidebar-item {active}">'
         f'<a class="sidebar-link" href="{url_for("tools.admin_index")}">'
         '<i class="align-middle" data-feather="tool"></i> '
-        '<span class="align-middle">Tools</span>'
+        f'<span class="align-middle">{_("Tools")}</span>'
         "</a>"
         "</li>"
     )

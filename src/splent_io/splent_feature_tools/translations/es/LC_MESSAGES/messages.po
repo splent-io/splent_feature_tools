@@ -66,3 +66,59 @@ msgstr "Herramientas y frameworks desarrollados y mantenidos por el laboratorio.
 msgid "No tools yet."
 msgstr "Todavía no hay herramientas."
 
+msgid "Add tool"
+msgstr "Añadir herramienta"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit tool"
+msgstr "Editar herramienta"
+
+msgid "GitHub URL"
+msgstr "Dirección en GitHub"
+
+msgid "Logo URL"
+msgstr "URL del logotipo"
+
+msgid "Manage tools and their status."
+msgstr "Las herramientas y su estado."
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Move to status"
+msgstr "Cambiar de estado"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Order"
+msgstr "Orden"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Short one-line description"
+msgstr "Descripción breve, en una línea"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Website URL"
+msgstr "URL del sitio web"
+
+msgid "draft"
+msgstr "borrador"
